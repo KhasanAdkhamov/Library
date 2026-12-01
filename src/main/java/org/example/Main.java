@@ -17,13 +17,14 @@ public class Main {
         LibraryService libraryService = new LibraryService();
 
         Path path = Path.of("catalog.csv");
-        List<Book> bookList = new ArrayList<>();
+        List<Book> bookList;
         if(Files.exists(path)) {
             try {
                 bookList = CatalogFile.load(path);
                 for (Book book : bookList) {
                     libraryService.addBook(book);
                 }
+                bookList = new ArrayList<>(libraryService.getBooks());
                 System.out.println("все книги которые лежат в памяти " + libraryService.getBooks());
             } catch (IOException ex) {
                 throw new IOException("");
@@ -32,11 +33,14 @@ public class Main {
             Book book2 = new Book(2, "book2", "L.L", 2005);
             Book book1 = new Book(1, "book1", "A.A", 2002);
             Book book3 = new Book(3, "book3", "D.D", 2001);
+
             libraryService.addBook(book2);
             libraryService.addBook(book1);
             libraryService.addBook(book3);
-            CatalogFile.save(path, List.of(book2, book1, book3));
+            bookList = new ArrayList<>(libraryService.getBooks());
         }
+        CatalogFile.save(path, bookList);
+
 
 
 

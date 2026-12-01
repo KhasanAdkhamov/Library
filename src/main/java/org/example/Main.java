@@ -1,26 +1,43 @@
 package org.example;
 
 import org.example.model.*;
+import org.example.service.CatalogFile;
 import org.example.service.LibraryService;
 import org.example.service.Repository;
 
-public class Main {
-    public static void main(String[] args) {
-        Book book2 = new Book(2, "book2", "L.L", 2005);
-        User user1 = new User(1, "Ivan", 22);
-        User user2 = new User(2, "Антон", 30);
+import javax.imageio.IIOException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
+public class Main {
+    public static void main(String[] args) throws IOException {
         LibraryService libraryService = new LibraryService();
-        Repository<Book> bookRepository = new Repository<>();
-        Repository<User> userRepository = new Repository<>();
-        libraryService.setUsers(userRepository);
-        libraryService.setBooks(bookRepository);
-        bookRepository.add(book2);
-        userRepository.add(user1);
-        userRepository.add(user2);
-        libraryService.borrowBook(user1.getId(), book2.getId());
-        libraryService.returnBook(user1.getId(), book2.getId());
-        System.out.println(book2.getStatus());
+
+        Path path = Path.of("catalog.csv");
+        List<Book> bookList = new ArrayList<>();
+        if(Files.exists(path)) {
+            try {
+                bookList = CatalogFile.load(path);
+                for (Book book : bookList) {
+                    libraryService.addBook(book);
+                }
+                System.out.println("все книги которые лежат в памяти " + libraryService.getBooks());
+            } catch (IOException ex) {
+                throw new IOException("");
+            }
+        } else {
+            Book book2 = new Book(2, "book2", "L.L", 2005);
+            Book book1 = new Book(1, "book1", "A.A", 2002);
+            Book book3 = new Book(3, "book3", "D.D", 2001);
+            libraryService.addBook(book2);
+            libraryService.addBook(book1);
+            libraryService.addBook(book3);
+            CatalogFile.save(path, List.of(book2, book1, book3));
+        }
+
 
 
     }

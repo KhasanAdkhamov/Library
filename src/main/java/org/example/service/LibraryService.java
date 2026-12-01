@@ -3,10 +3,7 @@ package org.example.service;
 import org.example.model.*;
 
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.Optional;
+import java.util.*;
 
 //если у нас id = null и книга без id, то мы без бросаем IllegalArgumentException
 //если у нас нет объекта с таким id NoSuchElementException
@@ -14,19 +11,27 @@ import java.util.Optional;
 
 //доработать статус книги в libraryService
 public class LibraryService{
-    private Repository<Book> books;
-    private Repository<User> users;
+    private Repository<Book> bookRepository;
+    private Repository<User> userRepository;
     private Map<Integer, Loan> loans;
 
     public LibraryService() {
-        this.books = new Repository<>();
-        this.users = new Repository<>();
+        this.bookRepository = new Repository<>();
+        this.userRepository = new Repository<>();
         loans = new HashMap<>();
     }
 
+    public void addBook(Book book) {
+        bookRepository.add(book);
+    }
+
+    public void addUser(User user) {
+        userRepository.add(user);
+    }
+
     public  void borrowBook(Integer userId, Integer bookId, LocalDate takenOn) {
-        Book book = books.getById(bookId);
-        User user = users.getById(userId);
+        Book book = bookRepository.getById(bookId);
+        User user = userRepository.getById(userId);
         if (book.getStatus() != BookStatus.AVAILABLE) {
             throw new IllegalStateException("Книгу нельзя выдать");
         }
@@ -47,8 +52,8 @@ public class LibraryService{
     }
 
     public void returnBook(Integer userId, Integer bookId) {
-        Book book = books.getById(bookId);
-        User user = users.getById(userId);
+        Book book = bookRepository.getById(bookId);
+        User user = userRepository.getById(userId);
         if (!user.hasBook(book)) {
             throw new IllegalStateException("книги нет у пользователя");
         }
@@ -62,42 +67,46 @@ public class LibraryService{
     }
 
 
-    public void setBooks(Repository<Book> books) {
-        this.books = books;
-    }
-
-    public void setUsers(Repository<User> users) {
-        this.users = users;
-    }
+//    public void setBooks(Repository<Book> books) {
+//        this.books = books;
+//    }
+//
+//    public void setUsers(Repository<User> users) {
+//        this.users = users;
+//    }
 
     public void deleteBook(Integer bookId) {
-        Book book = books.getById(bookId);
+        Book book = bookRepository.getById(bookId);
         if (book.getStatus() == BookStatus.IN_REPAIR) {
-            books.delete(bookId);
+            bookRepository.delete(bookId);
             return;
         }
         if (book.getStatus() != BookStatus.AVAILABLE) {
             throw new IllegalStateException("нельзя удалить книгу, так как она у пользователя");
         }
-        books.delete(bookId);
+        bookRepository.delete(bookId);
     }
 
     public void deleteUser(Integer userId) {
-        User user = users.getById(userId);
+        User user = userRepository.getById(userId);
         if (!user.getBooks().isEmpty()) {
             throw new IllegalStateException("у читателя есть книги");
         }
-        users.delete(user.getId());
+        userRepository.delete(user.getId());
     }
 
     public void sendToRepair(Integer bookId) {
-        Book book = books.getById(bookId);
+        Book book = bookRepository.getById(bookId);
         book.sendToRepair();
         System.out.println("книга в ремонте");
     }
 
     public void finishRepair(Integer bookId) {
-        Book book = books.getById(bookId);
+        Book book = bookRepository.getById(bookId);
         book.finishRepair();
+    }
+
+    public List<Book> getBooks() {
+        return bookRepository.findAll();
     }
 }

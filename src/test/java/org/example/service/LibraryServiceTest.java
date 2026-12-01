@@ -33,8 +33,7 @@ public class LibraryServiceTest {
         bookRepository = new Repository<>();
         userRepository = new Repository<>();
         libraryService = new LibraryService();
-        libraryService.setBooks(bookRepository);
-        libraryService.setUsers(userRepository);
+
         book1 = new Book(1, "война и мир", "Л.Т", 1970);
         book2 = new Book(2, "гарри поттер", "А.Г", 2000);
         book3 = new Book(3, "Сила слова", "Г.Д", 2010);

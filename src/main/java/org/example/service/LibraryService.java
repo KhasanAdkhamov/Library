@@ -39,7 +39,6 @@ public class LibraryService{
         user.addBook(book);
         book.borrow();
         loans.put(bookId, loan);
-        System.out.println(user.getName() + " выдана книга " + book.getTitle());
     }
 
     public void borrowBook(Integer userId, Integer bookId) {

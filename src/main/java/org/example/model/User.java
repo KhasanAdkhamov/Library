@@ -34,7 +34,6 @@ public class User implements Identifiable{
 
     public void addBook(Book book) {
         books.add(book);
-        System.out.println(book.getId() + " " + book.getTitle() + " книга добавлена");
     }
 
     public boolean hasBook(Book book) {

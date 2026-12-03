@@ -21,21 +21,16 @@ public class LibraryStorage {
         return Files.exists(catalogFile);
     }
 
-    public void load(Repository<Book> bookRepository, LibraryService libraryService) throws IOException {
+    public void load(LibraryService libraryService) throws IOException {
         List<Book> bookList;
-        try {
-            bookList = CatalogFile.load(catalogFile);
-            for (Book book : bookList) {
-                libraryService.addBook(book);
-            }
-            bookList = new ArrayList<>(libraryService.getBooks());
-            System.out.println("все книги которые лежат в памяти " + libraryService.getBooks());
-        } catch (IOException ex) {
-            throw new IOException("");
+        bookList = CatalogFile.load(catalogFile);
+        for (Book book : bookList) {
+            libraryService.addBook(book);
         }
     }
 
-    public void save(Repository<Book> bookRepository, LibraryService libraryService) throws IOException{
+    public void save(LibraryService libraryService) throws IOException {
         CatalogFile.save(catalogFile, libraryService.getBooks());
     }
 }
+

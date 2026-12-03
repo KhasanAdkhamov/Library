@@ -1,6 +1,7 @@
 package org.example.service;
 
 import org.example.model.Book;
+import org.example.model.Loan;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -18,7 +19,7 @@ public class LibraryStorage {
     }
 
     public boolean exists() {
-        return Files.exists(catalogFile);
+        return Files.exists(catalogFile) && Files.exists(loansFile);
     }
 
     public void load(LibraryService libraryService) throws IOException {
@@ -27,10 +28,17 @@ public class LibraryStorage {
         for (Book book : bookList) {
             libraryService.addBook(book);
         }
+        List<Loan> loanList;
+        loanList = LoanFile.load(loansFile);
+        for (Loan loan : loanList) {
+            libraryService.restoreLoan(loan);
+        }
     }
 
     public void save(LibraryService libraryService) throws IOException {
         CatalogFile.save(catalogFile, libraryService.getBooks());
+        LoanFile.save(loansFile, libraryService.getLoans());
     }
+
 }
 

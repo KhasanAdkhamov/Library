@@ -23,6 +23,7 @@ public class Main {
         libraryService.addUser(user2);
         if(libraryStorage.exists()) {
             libraryStorage.load(libraryService);
+            libraryService.returnBook(1, 1);
             System.out.println("library из файла:");
         } else {
             Book book2 = new Book(2, "book2", "L.L", 2005);

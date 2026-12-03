@@ -115,4 +115,20 @@ public class LibraryService{
     public User getUserById(Integer id) {
         return userRepository.getById(id);
     }
+
+    public List<Loan> getLoans() {
+        return loans.values().stream()
+                .sorted(Comparator.comparingInt(Loan::bookId))
+                .toList();
+    }
+
+    public void restoreLoan(Loan loan) {
+        Book book = bookRepository.getById(loan.bookId());
+        User user = userRepository.getById(loan.userId());
+        if(book.getStatus() != BookStatus.BORROWED) {
+            throw new IllegalStateException("книги не выдавалась");
+        }
+        user.addBook(book);
+        loans.put(book.getId(), loan);
+    }
 }

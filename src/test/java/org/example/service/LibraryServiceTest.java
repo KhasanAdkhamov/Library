@@ -17,8 +17,6 @@ import java.util.Optional;
 //добавить объекты, которые используются в тестах
 public class LibraryServiceTest {
     private LibraryService libraryService;
-    private Repository<Book> bookRepository;
-    private Repository<User> userRepository;
     private User user1;
     private User user2;
     private User user3;
@@ -30,22 +28,19 @@ public class LibraryServiceTest {
 
     @BeforeEach
     void setUp() {
-        bookRepository = new Repository<>();
-        userRepository = new Repository<>();
         libraryService = new LibraryService();
-
         book1 = new Book(1, "война и мир", "Л.Т", 1970);
         book2 = new Book(2, "гарри поттер", "А.Г", 2000);
         book3 = new Book(3, "Сила слова", "Г.Д", 2010);
         user1 = new User(1, "Иван", 18);
         user2 = new User(2, "Лера", 22);
         user3 = new User(3, "Антон", 25);
-        bookRepository.add(book1);
-        bookRepository.add(book2);
-        bookRepository.add(book3);
-        userRepository.add(user1);
-        userRepository.add(user2);
-        userRepository.add(user3);
+        libraryService.addBook(book1);
+        libraryService.addBook(book2);
+        libraryService.addBook(book3);
+        libraryService.addUser(user1);
+        libraryService.addUser(user2);
+        libraryService.addUser(user3);
     }
 
     @Test
@@ -72,7 +67,7 @@ public class LibraryServiceTest {
     @Test
     void ifNullBook() {
         Assertions.assertThrows(NoSuchElementException.class, ()-> {
-            bookRepository.getById(5);
+            libraryService.getBookById(50);
         });
     }
 
@@ -121,7 +116,7 @@ public class LibraryServiceTest {
     void deleteUserHasNotBook() {
         libraryService.deleteUser(user1.getId());
         Assertions.assertThrows(NoSuchElementException.class, ()-> {
-            userRepository.getById(user1.getId());
+            libraryService.getUserById(user1.getId());
         });
     }
 
@@ -129,7 +124,7 @@ public class LibraryServiceTest {
     @CsvSource({"1, война и мир, Л.Т, 1970", "2, гордость и предупреждение, Д.А, 1999", "3, психология лжи, П.Э, 2002"})
     void repositoryTest(Integer id, String title, String author, int year) {
         Assertions.assertThrows(IllegalStateException.class, () -> {
-            bookRepository.add(new Book(id, title, author, year));
+            libraryService.addBook(new Book(id, title, author, year));
         });
     }
 
@@ -137,7 +132,7 @@ public class LibraryServiceTest {
     @CsvSource({"6", "5", "7"})
     void testRepositoryIfNotId(Integer id) {
         Assertions.assertThrows(NoSuchElementException.class, ()-> {
-           userRepository.getById(id);
+           libraryService.getUserById(id);
         });
     }
 
@@ -146,13 +141,13 @@ public class LibraryServiceTest {
         libraryService.sendToRepair(book1.getId());
         libraryService.deleteBook(book1.getId());
         Assertions.assertThrows(NoSuchElementException.class, ()-> {
-            bookRepository.getById(book1.getId());
+            libraryService.getBookById(book1.getId());
         });
     }
 
     @Test
     void findAll() {
-        List<Book> all = bookRepository.findAll();
+        List<Book> all =libraryService.getBooks();
         System.out.println(all);
     }
 

@@ -109,4 +109,11 @@ public class LibraryService{
     public List<Book> getBooks() {
         return bookRepository.findAll();
     }
+
+    public Book getBookById(Integer id) {
+        return bookRepository.getById(id);
+    }
+    public User getUserById(Integer id) {
+        return userRepository.getById(id);
+    }
 }

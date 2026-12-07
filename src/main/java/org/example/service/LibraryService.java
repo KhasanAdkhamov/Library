@@ -40,8 +40,8 @@ public class LibraryService{
         book.borrow();
         loans.put(bookId, loan);
     }
-
-    private void borrowBook(Integer userId, Integer bookId) {
+//private TODO
+    public void borrowBook(Integer userId, Integer bookId) {
         borrowBook(userId, bookId, LocalDate.now());
     }
 

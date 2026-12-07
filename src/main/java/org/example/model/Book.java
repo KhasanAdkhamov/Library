@@ -72,6 +72,7 @@ public class Book implements Identifiable {
             throw new IllegalStateException("Книгу нельзя сдать в ремонт");
         }
         this.status = BookStatus.IN_REPAIR;
+        System.out.println("книга в ремонте");
     }
 
     public void finishRepair() {

@@ -41,7 +41,7 @@ public class LibraryService{
         loans.put(bookId, loan);
     }
 
-    public void borrowBook(Integer userId, Integer bookId) {
+    private void borrowBook(Integer userId, Integer bookId) {
         borrowBook(userId, bookId, LocalDate.now());
     }
 
@@ -62,7 +62,6 @@ public class LibraryService{
         loans.remove(bookId);
         book.giveBack();
         user.removeBook(book);
-        System.out.println(user.getName() + " вернул " + book.getTitle() + " книгу обратно ");
     }
 
 
@@ -93,11 +92,11 @@ public class LibraryService{
         }
         userRepository.delete(user.getId());
     }
+//убрать все sout использовать SOLID
 
     public void sendToRepair(Integer bookId) {
         Book book = bookRepository.getById(bookId);
         book.sendToRepair();
-        System.out.println("книга в ремонте");
     }
 
     public void finishRepair(Integer bookId) {

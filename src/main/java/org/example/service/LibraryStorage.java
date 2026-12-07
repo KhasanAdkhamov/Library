@@ -24,12 +24,16 @@ public class LibraryStorage {
 
     public void load(LibraryService libraryService) throws IOException {
         List<Book> bookList;
+        List<Loan> loanList;
         bookList = CatalogFile.load(catalogFile);
+        loanList = LoanFile.load(loansFile);
+        List<String> problemsList = Reconcile.problems(bookList, loanList);
+        if (!problemsList.isEmpty()) {
+            throw new IllegalStateException("каталог не сходится");
+        }
         for (Book book : bookList) {
             libraryService.addBook(book);
         }
-        List<Loan> loanList;
-        loanList = LoanFile.load(loansFile);
         for (Loan loan : loanList) {
             libraryService.restoreLoan(loan);
         }

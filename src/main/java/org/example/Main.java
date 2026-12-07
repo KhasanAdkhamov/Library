@@ -33,7 +33,7 @@ public class Main {
             libraryService.addBook(book1);
             libraryService.addBook(book2);
             libraryService.addBook(book3);
-            libraryService.borrowBook(user1.getId(), book1.getId(), LocalDate.of(2026, 12, 1));
+            libraryService.borrowBook(user1.getId(), book1.getId(), LocalDate.of(2026, 12, 5));
             System.out.println("файлов нет, новая library:");
         }
         for (Book book: libraryService.getBooks()) {

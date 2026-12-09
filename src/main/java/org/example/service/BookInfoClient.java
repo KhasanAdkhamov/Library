@@ -27,7 +27,7 @@ public class BookInfoClient {
         if (statusCode == 404) {
             return Optional.empty();
         } else if (statusCode != 200) {
-            throw new IOException("ошибка сервера" + statusCode);
+            throw new IOException("ошибка сервера " + statusCode);
         }
         return Optional.of(httpResponse.body());
     }
